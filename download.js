@@ -37,7 +37,7 @@ function downloadDSMatik() {
 }
 
 async function downloadDSTurbo() {
-  const fileName = "DS_TURBO_V36.txt";
+  const fileName = "DS_TURBO_V47_DNT1_USS_20SN.txt";
   const sources = [
     "./dsturbo/" + fileName,
     "https://raw.githubusercontent.com/eakgun153/hastanedosyalari/main/dsturbo/" + fileName
@@ -58,8 +58,10 @@ async function downloadDSTurbo() {
           !code.endsWith("})();") ||
           !code.includes("fonetDSKayitBekleniyor") ||
           !code.includes("fonetMakroPanel") ||
-          !code.includes("Fonet paneli hazır.")) {
-        throw new Error("Geçerli DS Turbo V36 kodu alınamadı.");
+          !code.includes("Fonet paneli hazır.") ||
+          !code.includes("dnt1SonrasiGerekce") ||
+          !code.includes("USS BİLDİRİMİ BAŞARILI mesajı 20 saniyede")) {
+        throw new Error("Geçerli DS Turbo V47 kodu alınamadı.");
       }
 
       // Orijinal baytları değiştirmeden doğrudan TXT olarak kaydet.
